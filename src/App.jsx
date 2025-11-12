@@ -1,13 +1,18 @@
-import { useState } from 'react'
-import img1 from "/img/1.jpg"
 import './App.css'
-import Grid from "./Grid/Grid.jsx"
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import MainPage from './MainPage/MainPage.jsx'
+import GamePage from './GamePage/GamePage.jsx'
+
 function App() {
 
   return (
-    <>
-    <Grid />
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<MainPage />} />
+        <Route path="/game" element={<GamePage />} />
+        <Route path="*" element={<MainPage />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 
