@@ -1,7 +1,8 @@
 import "./Card.css"
 import React from "react";
+import { Link } from "react-router-dom";
 
-export default function Card({src, alt, count, setCount}){
+export default function Card({id, src, alt, count, setCount}){
     const [isVisible, setIsVisible] = React.useState(false);
     const handleClick = () => {
         setIsVisible(!isVisible);
@@ -15,8 +16,14 @@ export default function Card({src, alt, count, setCount}){
     }
     const classCard = `card ${isVisible ? 'card-show' : ''}`
     return(
-        <div className={classCard} onClick={handleClick}>
-            <img src={src} alt={alt} />
+        //<div className={classCard} onClick={handleClick}>
+        <div>
+            <Link to="/image" state={{image: id}}>
+                <img 
+                    src={src} 
+                    alt={alt} 
+                />
+            </Link>
         </div>
     )
 }
